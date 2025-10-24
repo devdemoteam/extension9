@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinch Contact Pro</title>
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #222222;
+      --bg-dark: #121212;
+      --text-dark: #f0f0f0;
+      --accent: #00bfa5;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature {
+      border: 1px solid #444;
+      padding: 1rem;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+
+    .feature:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    .cta {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .cta a:hover {
+      background: #009e8c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Sinch Contact Pro</strong></div>
+    <button class="toggle-btn" onclick="toggleTheme()">Toggle Theme</button>
+  </header>
+  <div class="container">
+    <h1>Next-Gen Chat Capabilities</h1>
+    <div class="features">
+      <div class="feature">AI Chatbots</div>
+      <div class="feature">Rich Media Messaging</div>
+      <div class="feature">Secure Conversations</div>
+      <div class="feature">Real-Time Translation</div>
+      <div class="feature">Multi-Platform Support</div>
+    </div>
+    <div class="cta">
+      <a href="#">Explore Chat Solutions</a>
+    </div>
+  </div>
+  <script>
+    const body = document.body;
+    const userPref = localStorage.getItem("theme");
+    const systemPref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    body.classList.add(userPref || systemPref);
+
+    function toggleTheme() {
+      const current = body.classList.contains("dark") ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      body.classList.remove(current);
+      body.classList.add(next);
+      localStorage.setItem("theme", next);
+    }
+  </script>
+</body>
+</html>
